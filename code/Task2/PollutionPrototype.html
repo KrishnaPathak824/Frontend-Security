@@ -2,35 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Prototype Example</title>
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.10/lodash.min.js"></script>
+    <title>Prototype Pollution Demo</title>
   </head>
   <body>
-    <h2>User Details</h2>
-    <pre id="output"></pre>
-
+    <h1>Prototype Pollution</h1>
     <script>
-      const output = document.getElementById("output");
-
-      const user = {
-        name: "Alice",
-        age: 30,
-        getDetails() {
-          return `${this.name} is ${this.age} years old.`;
-        },
-        isAdmin: true,
-      };
-
-      const user2 = {
-        name: "Bob",
-        age: 25,
-      };
-
-      user2.__proto__ = {
-        isAdmin: true,
-      };
-
-      output.innerText += user.getDetails();
-      output.innerText += user2.getDetails();
+      const query = Object.create(null);
+      location.search
+        .slice(1)
+        .split("&")
+        .forEach((kv) => {
+          const [k, v] = kv.split("=");
+          _.set(query, decodeURIComponent(k), decodeURIComponent(v));
+        });
+      _.merge(Object.prototype, query);
+      console.log(query);
     </script>
+    <script src="searchLogger.js"></script>
   </body>
 </html>
