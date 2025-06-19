@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prototype Example</title>
+  </head>
+  <body>
+    <h2>User Details</h2>
+    <pre id="output"></pre>
+
+    <script>
+      const output = document.getElementById("output");
+
+      const user = {
+        name: "Alice",
+        age: 30,
+        getDetails() {
+          return `${this.name} is ${this.age} years old.`;
+        },
+      };
+
+      const user2 = {
+        name: "Bob",
+        age: 25,
+      };
+
+      user2.__proto__ = user;
+
+      output.innerText += user.getDetails();
+      output.innerText += user2.getDetails();
+    </script>
+  </body>
+</html>

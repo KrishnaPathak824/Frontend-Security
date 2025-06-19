@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Iframe Test</title>
+  </head>
+  <body>
+    <iframe
+      src="http://127.0.0.1:5500/code/embeddedwebsite/index.html"
+      width="800"
+      height="500"
+      style="border: 1px solid black"
+    ></iframe>
+
+    <button onClick="sendMessagetoIframe()">Send message to iframe</button>
+    <script>
+      function sendMessagetoIframe() {
+        const iframe = document.querySelector("iframe");
+        iframe.contentWindow.postMessage("Hi nepal", "*");
+      }
+    </script>
+  </body>
+</html>
