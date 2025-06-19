@@ -17,6 +17,7 @@
         getDetails() {
           return `${this.name} is ${this.age} years old.`;
         },
+        isAdmin: true,
       };
 
       const user2 = {
@@ -24,7 +25,9 @@
         age: 25,
       };
 
-      user2.__proto__ = user;
+      user2.__proto__ = {
+        isAdmin: true,
+      };
 
       output.innerText += user.getDetails();
       output.innerText += user2.getDetails();
